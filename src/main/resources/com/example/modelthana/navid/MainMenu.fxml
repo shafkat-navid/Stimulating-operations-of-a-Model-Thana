@@ -7,4 +7,5 @@
  <Label text="Select your dashboard"/>
  <Button text="User 3 - Patrol Constable" onAction="#openUser3" prefWidth="280"/>
  <Button text="User 4 - Traffic Sergeant" onAction="#openUser4" prefWidth="280"/>
+ <Button text="User 5 &amp; 6 - IO / Court Liaison" onAction="#openUser5And6" prefWidth="280"/>
 </VBox>
