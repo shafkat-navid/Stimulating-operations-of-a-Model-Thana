@@ -13,11 +13,11 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         URL dashboard = Objects.requireNonNull(
-                HelloApplication.class.getResource("/com/example/modelthana/shah/dashboard.fxml"),
-                "Dashboard FXML not found at /com/example/modelthana/shah/dashboard.fxml");
+                HelloApplication.class.getResource("/com/example/modelthana/navid/MainMenu.fxml"),
+                "Main menu FXML not found at /com/example/modelthana/navid/MainMenu.fxml");
         FXMLLoader fxmlLoader = new FXMLLoader(dashboard);
-        Scene scene = new Scene(fxmlLoader.load(), 1180, 780);
-        stage.setTitle("Model Thana - IO & Court Liaison");
+        Scene scene = new Scene(fxmlLoader.load(), 1050, 720);
+        stage.setTitle("Model Thana");
         stage.setScene(scene);
         stage.show();
     }

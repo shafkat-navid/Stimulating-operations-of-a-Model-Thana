@@ -20,6 +20,7 @@ public class RecordRow {
  public String getStatus(){return status.get();}
  public void setStatus(String value){status.set(value);}
  public String getDetails(){return details.get();}
+ public void setDetails(String value){details.set(value == null ? "" : value);}
  public StringProperty idProperty(){return id;}
  public StringProperty operationProperty(){return operation;}
  public StringProperty subjectProperty(){return subject;}
