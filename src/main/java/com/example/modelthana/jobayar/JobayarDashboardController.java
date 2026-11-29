@@ -48,7 +48,7 @@ public final class JobayarDashboardController {
     @FXML
     private void logout(ActionEvent event) {
         try {
-            DashboardNavigation.showLogin(event);
+            DashboardNavigation.showMainDashboard(event);
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to return to the sign-in screen.", exception);
         }

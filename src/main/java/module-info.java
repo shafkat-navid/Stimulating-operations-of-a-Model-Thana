@@ -5,6 +5,7 @@ module com.example.modelthana {
     opens com.example.modelthana to javafx.fxml;
     opens com.example.modelthana.shah.controller to javafx.fxml;
     opens com.example.modelthana.navid.controller to javafx.fxml;
+    opens com.example.modelthana.jobayar to javafx.fxml;
 
     exports com.example.modelthana;
     exports com.example.modelthana.shah.controller;

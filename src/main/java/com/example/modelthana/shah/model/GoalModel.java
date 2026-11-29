@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public abstract class GoalModel {
-    public enum InputType { TEXT, MULTILINE, DATE, CHOICE, NUMBER }
+    public enum InputType { TEXT, PASSWORD, MULTILINE, DATE, CHOICE, NUMBER }
 
     public record Field(String key, String label, InputType type, boolean required,
                         List<String> choices) {
@@ -27,6 +27,10 @@ public abstract class GoalModel {
 
     public List<String> records(Map<String, String> values) {
         return List.of("No records to display.");
+    }
+
+    public Map<String, Number> chartData(Map<String, String> values) {
+        return Map.of();
     }
 
     public String submit(Map<String, String> values) {
@@ -54,12 +58,20 @@ public abstract class GoalModel {
         return field(key, label, InputType.TEXT, false);
     }
 
+    protected static Field password(String key, String label) {
+        return field(key, label, InputType.PASSWORD, true);
+    }
+
     protected static Field note(String key, String label) {
         return field(key, label, InputType.MULTILINE, true);
     }
 
     protected static Field date(String key, String label) {
         return field(key, label, InputType.DATE, true);
+    }
+
+    protected static Field optionalDate(String key, String label) {
+        return field(key, label, InputType.DATE, false);
     }
 
     protected static Field number(String key, String label) {

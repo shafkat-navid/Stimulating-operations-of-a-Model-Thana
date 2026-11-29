@@ -9,4 +9,6 @@
  <Button text="User 4 - Traffic Sergeant" onAction="#openUser4" prefWidth="280"/>
  <Button text="User 5 - Investigation Officer" onAction="#openIo" prefWidth="280"/>
  <Button text="User 6 - Court Liaison Officer" onAction="#openClo" prefWidth="280"/>
+ <Button text="User 7 - Evidence &amp; Lockup Custodian" onAction="#openCustodian" prefWidth="280"/>
+ <Button text="User 8 - System Administrator" onAction="#openSystemAdministrator" prefWidth="280"/>
 </VBox>
