@@ -73,6 +73,7 @@ class FileHandlerTest {
         var reopened = new com.example.modelthana.navid.model.PatrolConstableModel(
                 binaryFile.toString(), List.of(duty), List.of());
         assertEquals(2, reopened.getRecords().size());
+        assertTrue(Files.notExists(tempDir.resolve("user3_records.txt")));
         assertEquals("Legacy route", com.example.modelthana.navid.model.DashboardStore
                 .decode(reopened.getRecords().get(0).getDetails()).get("observations"));
     }

@@ -25,11 +25,11 @@ public final class DashboardStore {
                 for (SavedRecord saved : FileHandler.readObjects(path, SavedRecord.class)) {
                     rows.add(toRow(saved));
                 }
-                return rows;
             }
 
             Path legacyPath = legacyPath(path);
             if (Files.exists(legacyPath)) {
+                List<RecordRow> legacyRows = new java.util.ArrayList<>();
                 for (String line : Files.readAllLines(legacyPath, StandardCharsets.UTF_8)) {
                     String[] parts = line.split("\\s*\\|\\s*", 7);
                     if (parts.length < 6) continue;
@@ -41,14 +41,39 @@ public final class DashboardStore {
                             details = parts[6];
                         }
                     }
-                    rows.add(new RecordRow(parts[0], parts[1], parts[2], parts[3],
-                            parts[4], parts[5], details));
+                    RecordRow legacyRow = new RecordRow(parts[0], parts[1], parts[2], parts[3],
+                            parts[4], parts[5], details);
+                    if (!containsEquivalent(rows, legacyRow)) {
+                        legacyRows.add(legacyRow);
+                        rows.add(legacyRow);
+                    }
                 }
+                if (!legacyRows.isEmpty()) {
+                    for (RecordRow legacyRow : legacyRows) {
+                        FileHandler.saveObject(toSavedRecord(legacyRow), path);
+                    }
+                }
+                Files.delete(legacyPath);
             }
         } catch (IOException ex) {
             throw new UncheckedIOException("Could not read history file " + path + ".", ex);
         }
         return rows;
+    }
+
+    private static boolean containsEquivalent(ObservableList<RecordRow> rows, RecordRow candidate) {
+        for (RecordRow row : rows) {
+            if (row.getId().equals(candidate.getId())
+                    && row.getOperation().equals(candidate.getOperation())
+                    && row.getSubject().equals(candidate.getSubject())
+                    && row.getLocation().equals(candidate.getLocation())
+                    && row.getDate().equals(candidate.getDate())
+                    && row.getStatus().equals(candidate.getStatus())
+                    && row.getDetails().equals(candidate.getDetails())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static int nextId(ObservableList<RecordRow> rows, String prefix) {
