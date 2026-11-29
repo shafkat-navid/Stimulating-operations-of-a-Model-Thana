@@ -7,6 +7,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -70,6 +71,7 @@ public abstract class GoalController {
                 area.setWrapText(true);
                 yield area;
             }
+            case PASSWORD -> new PasswordField();
             case NUMBER -> {
                 TextField input = new TextField();
                 input.textProperty().addListener((observable, oldValue, newValue) -> {

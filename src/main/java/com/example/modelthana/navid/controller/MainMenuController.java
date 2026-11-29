@@ -1,5 +1,6 @@
 package com.example.modelthana.navid.controller;
 
+import com.example.modelthana.jobayar.JobayarDashboardController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,6 +34,30 @@ public class MainMenuController {
     private void openClo(ActionEvent event) throws IOException {
         openPage(event, "/com/example/modelthana/shah/clo/CloDashboard.fxml",
                 "User 6 - Court Liaison Officer", 1100, 760);
+    }
+
+    @FXML
+    private void openSystemAdministrator(ActionEvent event) throws IOException {
+        openJobayarDashboard(event, "User 8 - System Administrator");
+    }
+
+    @FXML
+    private void openCustodian(ActionEvent event) throws IOException {
+        openJobayarDashboard(event, "User 7 - Evidence & Lockup Custodian");
+    }
+
+    private void openJobayarDashboard(ActionEvent event, String role) throws IOException {
+        URL location = getClass().getResource("/com/example/modelthana/jobayar/dashboard.fxml");
+        if (location == null) {
+            throw new IOException("Dashboard resource not found: /com/example/modelthana/jobayar/dashboard.fxml");
+        }
+
+        FXMLLoader loader = new FXMLLoader(location);
+        loader.setController(new JobayarDashboardController(role));
+        Scene scene = new Scene(loader.load(), 1150, 800);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle(role);
+        stage.setScene(scene);
     }
 
     private void openPage(ActionEvent event, String resource, String title, int width, int height)
