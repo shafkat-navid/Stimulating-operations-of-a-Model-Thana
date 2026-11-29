@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="10">
+    <Label fx:id="titleLabel" styleClass="page-title"/>
+    <GridPane fx:id="fieldsGrid" hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="260"/>
+        </columnConstraints>
+    </GridPane>
+    <HBox spacing="8">
+        <Button fx:id="actionButton" onAction="#onAction"/>
+        <Button text="Refresh Records" onAction="#onRefresh"/>
+    </HBox>
+    <Label fx:id="messageLabel" wrapText="true"/>
+    <ListView fx:id="recordsList" prefHeight="180" VBox.vgrow="ALWAYS"/>
+    <Label fx:id="detailsLabel" wrapText="true"/>
+</VBox>
