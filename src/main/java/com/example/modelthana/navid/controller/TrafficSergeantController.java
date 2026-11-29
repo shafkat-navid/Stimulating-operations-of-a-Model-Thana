@@ -201,6 +201,8 @@ public class TrafficSergeantController {
             updateId();
         } catch (IllegalArgumentException ex) {
             showError(ex.getMessage());
+        } catch (IOException ex) {
+            showError("Could not save this traffic record: " + ex.getMessage());
         }
     }
 

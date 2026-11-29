@@ -50,8 +50,7 @@ public abstract class ShahDashboardController {
 
     private void show(GoalModules.Module module) {
         try {
-            String roleFolder = roleGroup.equals("Investigation Officer") ? "io" : "clo";
-            String resource = "/com/example/modelthana/shah/" + roleFolder + "/goal-view.fxml";
+            String resource = "/com/example/modelthana/shah/goal-view.fxml";
             FXMLLoader loader = new FXMLLoader(ShahDashboardController.class.getResource(resource));
             loader.setController(module.controller().get());
             content.getChildren().clear();

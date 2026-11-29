@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.modelthana.shah.controller.CourtLiaisonDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label fx:id="roleTitle" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Main Menu" onAction="#backToMainMenu"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <ComboBox fx:id="workflowSelector" maxWidth="Infinity" onAction="#selectWorkflow"/>
+            <VBox fx:id="content" spacing="10" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="messageLabel" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>
