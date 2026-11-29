@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.modelthana.shah.controller.CloDashboardController"
+            style="-fx-background-color: #f4f6f8;">
+    <top>
+        <VBox spacing="12" style="-fx-background-color: white; -fx-border-color: transparent transparent #d8dee5 transparent;">
+            <padding><Insets top="18" right="22" bottom="16" left="22"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox spacing="3">
+                    <Label fx:id="roleTitle" text="USER 6 - COURT LIAISON OFFICER"
+                           style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #243746;"/>
+                    <Label text="Court submissions, hearings, orders and notifications"
+                           style="-fx-text-fill: #607080;"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS"/>
+                <Button text="Main Menu" onAction="#backToMainMenu"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Workflow"/>
+                <ComboBox fx:id="workflowSelector" onAction="#selectWorkflow"
+                          promptText="Choose a court workflow" prefWidth="300"/>
+                <Label fx:id="messageLabel" HBox.hgrow="ALWAYS"
+                       style="-fx-text-fill: #526575;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox fx:id="content" spacing="10" BorderPane.alignment="CENTER">
+            <padding><Insets top="18" right="22" bottom="22" left="22"/></padding>
+        </VBox>
+    </center>
+</BorderPane>
