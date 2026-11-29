@@ -12,12 +12,12 @@ import java.util.Objects;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        URL dashboard = Objects.requireNonNull(
-                HelloApplication.class.getResource("/com/example/modelthana/navid/MainMenu.fxml"),
-                "Main menu FXML not found at /com/example/modelthana/navid/MainMenu.fxml");
-        FXMLLoader fxmlLoader = new FXMLLoader(dashboard);
+        URL login = Objects.requireNonNull(
+                HelloApplication.class.getResource("/com/example/modelthana/navid/Login.fxml"),
+                "Login FXML not found at /com/example/modelthana/navid/Login.fxml");
+        FXMLLoader fxmlLoader = new FXMLLoader(login);
         Scene scene = new Scene(fxmlLoader.load(), 1050, 720);
-        stage.setTitle("Model Thana");
+        stage.setTitle("Model Thana - Sign In");
         stage.setScene(scene);
         stage.show();
     }
