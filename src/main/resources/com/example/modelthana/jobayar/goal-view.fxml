@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<VBox xmlns:fx="http://javafx.com/fxml" spacing="14"
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="14"
       style="-fx-background-color: white; -fx-background-radius: 10;">
     <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
     <Label fx:id="titleLabel" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #193b5d;"/>
